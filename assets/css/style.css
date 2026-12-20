@@ -163,3 +163,33 @@ footer{width:var(--width); margin:0 auto; padding:2rem 0 3rem; border-top:1px so
 .more-body > h4:first-child, .more-body > h4{margin-top:0; padding-top:.9rem}
 .more-body > h4:first-child{padding-top:0}
 .more-body.single{columns:auto}
+
+/* ---------- dark mode ---------- */
+:root{--card:#ffffff; --th:#fafbfc; --on-accent:#ffffff; --bar:rgba(255,255,255,.94)}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#121417; --ink:#e4e7eb; --muted:#a3aab3; --faint:#7c838c; --rule:#2a2f36;
+  --accent:#8db4e8; --tint:#1a1e24; --card:#161a1f; --th:#1e232a; --on-accent:#0d1828;
+  --bar:rgba(18,20,23,.9);
+}
+.masthead{background:var(--bar)}
+.links a.cv, .links a.cv:hover{color:var(--on-accent)}
+.more-body table{background:var(--card)}
+.more-body th{background:var(--th)}
+:root[data-theme="dark"] .figure{border-color:transparent}
+:root[data-theme="dark"] .figure img, :root[data-theme="dark"] .portrait img{filter:brightness(.92)}
+.theme-toggle{display:inline-grid; place-items:center; width:30px; height:30px; margin-left:-.3rem; padding:0;
+              border:1px solid var(--rule); border-radius:50%; background:transparent; color:var(--muted);
+              cursor:pointer; font-size:.8rem; align-self:center}
+.theme-toggle:hover{color:var(--ink); border-color:var(--faint)}
+.theme-toggle .fa-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .fa-sun{display:inline}
+:root[data-theme="dark"] .theme-toggle .fa-moon{display:none}
+.nav{align-items:center}
+
+/* ---------- figure lightbox ---------- */
+.figure img{cursor:zoom-in}
+.lightbox{padding:0; border:none; background:transparent; max-width:none; max-height:none; overflow:visible}
+.lightbox::backdrop{background:rgba(8,10,13,.85)}
+.lightbox img{display:block; max-width:94vw; max-height:90vh; width:auto; height:auto; background:#fff;
+              border-radius:4px; cursor:zoom-out}
