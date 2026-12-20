@@ -191,5 +191,47 @@ footer{width:var(--width); margin:0 auto; padding:2rem 0 3rem; border-top:1px so
 .figure img{cursor:zoom-in}
 .lightbox{padding:0; border:none; background:transparent; max-width:none; max-height:none; overflow:visible}
 .lightbox::backdrop{background:rgba(8,10,13,.85)}
-.lightbox img{display:block; max-width:94vw; max-height:90vh; width:auto; height:auto; background:#fff;
-              border-radius:4px; cursor:zoom-out}
+.lightbox img, .lightbox video{display:block; max-width:94vw; max-height:88vh; width:auto; height:auto;
+              border-radius:4px}
+.lightbox img{background:#fff; cursor:zoom-out}
+.lightbox video{background:#000; width:min(94vw, calc(88vh * 16 / 9))}
+.lightbox__close{position:fixed; top:14px; right:16px; width:38px; height:38px; border:none; border-radius:50%;
+                 background:rgba(255,255,255,.14); color:#fff; font-size:1.1rem; cursor:pointer}
+.lightbox__close:hover{background:rgba(255,255,255,.26)}
+
+/* ---------- print ---------- */
+@media print{
+  :root, :root[data-theme="dark"]{
+    color-scheme:light; --paper:#fff; --ink:#111; --muted:#333; --faint:#555; --rule:#ccc;
+    --accent:#1f3a5f; --tint:#f4f5f7; --card:#fff; --th:#f4f5f7; --on-accent:#fff;
+  }
+  @page{margin:14mm 12mm}
+  body{font-size:11pt}
+  .masthead, .theme-toggle, .lightbox, .more summary, .buttons a[data-video]{display:none !important}
+  main, footer{width:100%}
+  .intro{padding:0 0 1.2rem; gap:2rem}
+  .intro > *{animation:none !important}
+  .portrait img{filter:none !important}
+  .figure img{filter:none !important}
+  .section{padding:1.2rem 0; break-inside:auto}
+  .section > h2{break-after:avoid}
+  .project > *:not(.more), .entry, .news li{break-inside:avoid}
+  .more-body{columns:2; column-gap:1.4rem; padding:.7rem .9rem; background:none; border:1px solid var(--rule); margin-top:.4rem}
+  .more-body.single{columns:auto}
+  /* keep the two-column desktop layout on paper (A4 is narrower than the mobile breakpoint) */
+  body{font-size:9.5pt}
+  .intro{grid-template-columns:minmax(0,1fr) 130px; align-items:start}
+  .intro h1{font-size:28pt}
+  .portrait{order:0}
+  .portrait img{max-width:130px; margin-left:auto}
+  .section{grid-template-columns:1fr; gap:.6rem}
+  .project{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:.4rem 1.2rem; padding:1rem 0 .9rem}
+  .news li{grid-template-columns:5.5rem 1fr; gap:.8rem; padding:.2rem 0}
+  .entry{grid-template-columns:7.5rem 1fr; padding:.6rem 0}
+  .more-body table{font-size:7.2pt; table-layout:fixed}
+  .more-body th, .more-body td{padding:.25rem .3rem; word-break:break-word}
+  .more-body th{font-size:6.8pt}
+  .buttons a, .links a{border-color:var(--rule) !important; transform:none !important}
+  .links a.cv{background:none; color:var(--ink) !important; border:1px solid var(--rule); padding:0 .6rem}
+  a{color:inherit}
+}
