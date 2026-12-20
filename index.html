@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yeonjae Jung</title>
+  <meta name="description" content="Yeonjae Jung — undergraduate in Applied Artificial Intelligence at Sungkyunkwan University. Affordance understanding, video understanding, world models.">
+  <meta property="og:title" content="Yeonjae Jung">
+  <meta property="og:description" content="Undergraduate in Applied AI at SKKU · affordance, video understanding, world models">
+  <meta property="og:image" content="assets/img/portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="#top">Yeonjae Jung</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#news">News</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="files/Yeonjae_Jung_CV.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== intro ===== -->
+  <section class="intro">
+    <div>
+      <h1>Yeonjae Jung<span class="ko">정연재</span></h1>
+      <p class="bio">I'm an undergraduate student in Applied Artificial Intelligence at Sungkyunkwan University (SKKU).
+      I'm interested in how models understand what can be done in a scene — <strong>affordance understanding</strong> —
+      and how they learn from <strong>video</strong>, including <strong>world models</strong>.</p>
+      <p class="bio" style="margin-top:.8rem">So far I've worked on audio watermarking under neural codecs, affordance grounding,
+      and a shelf-recognition model built on real company data.</p>
+
+      <div class="interests">
+        <h2>Research Interests</h2>
+        <ul>
+          <li><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>Affordance Understanding</li>
+          <li><i class="fa-solid fa-film" aria-hidden="true"></i>Video Understanding</li>
+          <li><i class="fa-solid fa-cube" aria-hidden="true"></i>World Models</li>
+        </ul>
+      </div>
+
+      <div class="links">
+        <a class="cv" href="files/Yeonjae_Jung_CV.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>View CV</a>
+        <a href="mailto:ijerry6679@g.skku.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+        <a href="https://www.linkedin.com/in/yeonjae-jung"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      </div>
+    </div>
+    <div class="portrait"><img src="assets/img/portrait.jpg" alt="Yeonjae Jung" width="720" height="864"></div>
+  </section>
+
+  <!-- ===== news ===== -->
+  <section class="section" id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>Dec. 2026</time><span>Presented <b>Affordance Is Where, Not Whether</b> as my Intelligent Vision final project.</span></li>
+      <li><time>Dec. 2026</time><span>Completed the industry collaboration with <b>wefun</b> and summarized <b>ScatchNet</b> in paper format.</span></li>
+      <li><time>Nov. 2026</time><span>Attended the <b>ASIS&amp;T 2026 Annual Meeting</b> with an SKKU travel grant.</span></li>
+      <li><time>Oct. 2026</time><span>Won the <b>Bronze Prize</b> at the 2026 SKKU AI Hackathon.</span></li>
+      <li><time>Jul. 2026</time><span>Became session chair of <a href="https://skkubrain.com/">brAIn</a>'s <b>Advanced Computer Vision</b> session.</span></li>
+      <li><time>Jul. 2026</time><span>Selected as an <b>Outstanding Member</b> of <a href="https://skkubrain.com/">brAIn</a>'s 4th cohort (A-2 session).</span></li>
+      <li><time>Jul. 2026</time><span>Finished <b>SurvAlign-P</b>, my first research project (URP &amp; <a href="https://skkubrain.com/">brAIn</a> Research Project).</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== projects ===== -->
+  <section class="section" id="projects">
+    <h2>Projects</h2>
+    <div>
+
+      <article class="project">
+        <div class="figure"><img src="assets/img/scatchnet_idea.jpg" alt="Consumption vs. replenishment between consecutive visits" loading="lazy"></div>
+        <div>
+          <div class="meta"><span class="date">Nov. 2026 – Dec. 2026</span>Industry Collaboration · <a href="https://skkubrain.com/">brAIn</a> × wefun</div>
+          <h3>ScatchNet: Learning to Count Shelf Snacks from Delivery Records without Box Annotations</h3>
+          <p>An office snack service records what it delivers, but not what people eat. ScatchNet learns to recognize
+          products on shelf photos using only the delivery invoices as labels — frozen OWLv2 and SigLIP with two small trained heads.</p>
+          <p class="result">Delivery-verification AUROC <b>0.60 → 0.85</b> on offices unseen in training</p>
+          <p class="role">Sole developer · summarized in paper format (not formally published)</p>
+          <p class="note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Because of data licensing, the full write-up isn't posted here.
+          If you'd like to read it, please contact me by email.</p>
+          <div class="buttons">
+            <a href="mailto:ijerry6679@g.skku.edu?subject=ScatchNet%20write-up%20request"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Request write-up</a>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Details</summary>
+          <div class="more-body">
+
+            <h4>Problem</h4>
+            <p>Office snack services record what is delivered at each visit, but not what is consumed: items stay in the lineup until the customer removes them, so orders follow the lineup rather than consumption. The only trace of consumption is the shelf photos drivers take before and after each refill.</p>
+
+            <h4>Using the invoice as the label</h4>
+            <p>Two consecutive visits give three photos. The change from <i>before</i> to <i>after</i> a refill is the replenishment,
+            which the invoice records exactly. The change from the last refill to the next visit is the consumption, which nobody records.
+            I train on the recorded change and apply the same counter to the unrecorded one.</p>
+
+            <h4>Method</h4>
+            <ul>
+              <li><b>Detection:</b> frozen OWLv2 with text queries like "snack bag", so new products need no retraining (it beat Grounding DINO).</li>
+              <li><b>Identification:</b> frozen SigLIP embeddings matched to one catalog image per product (it beat DINOv2 and CLIP).</li>
+              <li><b>Identification head:</b> multiple-instance learning, since the invoice says an item was delivered but not which box it is.
+              Items delivered in the last two visits are ignored rather than treated as negatives, because old stock is still on the shelf.</li>
+              <li><b>Count head:</b> 16 extra "other product" slots, trained so that <i>after − before</i> matches the delivered packs.</li>
+              <li><b>Refinements:</b> hard negatives for same-brand look-alikes (the main source of false alarms), distillation from Qwen3-VL on ambiguous boxes (training only), and tiled detection for crowded shelves.</li>
+            </ul>
+            <p>Training runs on a single free Colab T4: the large models stay frozen and embeddings are cached once. Offices are split
+            70 / 15 / 15 so that test offices are never seen in training, and the acceptance rule (bootstrap 95% lower bound &gt; 0)
+            was fixed before looking at results.</p>
+
+            <h4>Results on unseen offices</h4>
+            <table>
+              <thead><tr><th></th><th>Zero-shot</th><th>Trained head</th><th>+ Hard negatives</th><th>+ HN + distillation</th></tr></thead>
+              <tbody>
+                <tr><td>Delivery-verification AUROC</td><td>0.60</td><td>0.81</td><td>0.83</td><td><b>0.85</b></td></tr>
+                <tr><td>False alerts</td><td>–</td><td>601</td><td>472</td><td><b>312</b></td></tr>
+              </tbody>
+            </table>
+            <p class="cap">Trained-head columns are means over 3 seeds. Identification mAP rose from 0.26 to 0.43 with the base head alone.</p>
+
+            <h4>Limitations</h4>
+            <ul>
+              <li>Counting is rough: correlation with delivered packs is 0.37–0.42 depending on the retraining run (0.23 zero-shot).
+              Training the identification head alone lowers it to 0.13, which the count head fixes.</li>
+              <li>Part of the distillation gain comes from the extra training boxes rather than the teacher's labels (random-label control).</li>
+              <li>Only 64 products have catalog images, so 15.8% of items can be measured. Whether low consumption predicts a customer
+              removing an item is inconclusive (AUROC ≈ 0.54).</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="project">
+        <div class="figure"><img src="assets/img/affordance_teaser.jpg" alt="The same chair when occupied and when free" loading="lazy"></div>
+        <div>
+          <div class="meta"><span class="date">Sep. 2026 – Dec. 2026</span>Course Project · Intelligent Vision</div>
+          <h3>Affordance Is Where, Not Whether<span class="sub">Adding Current Availability to Frozen Grounding with a Verb-Agnostic Gate</span></h3>
+          <p>Affordance models still mark a chair as a place to sit while someone is sitting on it. I keep LOCATE frozen
+          and add a 3,089-parameter gate that reads whether the region is free right now, trained with labels from 3D human–object fits.</p>
+          <p class="result">Pairwise accuracy <b>51.3 → 63.5</b> (sit on), <b>46.2 → 60.6</b> (carry); chance is 50</p>
+          <p class="role">With Seunguk Park · I led the project</p>
+          <div class="buttons">
+            <a href="files/Affordance_report.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Report</a>
+            <a href="files/Affordance_slides.pdf"><i class="fa-solid fa-display" aria-hidden="true"></i>Slides</a>
+            <a href="files/Affordance_poster.pdf"><i class="fa-solid fa-image" aria-hidden="true"></i>Poster</a>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Details</summary>
+          <div class="more-body">
+
+            <h4>Problem</h4>
+            <p>Affordance grounding models such as LOCATE take an image and a verb and return a heat map of <i>where</i> the action
+            can happen. Their labels come from object categories, so a chair is a seat whether or not someone is sitting on it.
+            A robot needs to know whether the action is possible <i>now</i>.</p>
+
+            <h4>Diagnosis</h4>
+            <p>On a test that only the scene's current state can answer, all baselines are at or below chance:</p>
+            <table>
+              <thead><tr><th>Pairwise accuracy (%)</th><th>sit on</th><th>carry</th></tr></thead>
+              <tbody>
+                <tr><td>LOCATE</td><td>51.3</td><td>46.2</td></tr>
+                <tr><td>OOAL</td><td>54.3</td><td>54.0</td></tr>
+                <tr><td>Qwen3-VL-2B / -8B, asked directly</td><td>42.5 / 47.2</td><td>41.8 / 47.1</td></tr>
+                <tr><td><b>Ours</b></td><td><b>63.5</b></td><td><b>60.6</b></td></tr>
+                <tr><td>Ours with the ground-truth box</td><td>76.6</td><td>71.1</td></tr>
+              </tbody>
+            </table>
+            <p>Yet the frozen DINO features inside LOCATE do separate occupied from free cells (AUC 0.872); LOCATE's head averages
+            over the whole part (0.614) and loses it. So the information is there — it just isn't read out.</p>
+
+            <h4>Method</h4>
+            <ul>
+              <li><b>Where:</b> frozen LOCATE proposes a region, and I crop around its peak.</li>
+              <li><b>Whether now:</b> a 1×1 convolution turns each cell's frozen feature into an 8-number state code, and a 9-parameter
+              gate gives the chance that the cell is occupied. 3,089 parameters in total, and the gate never sees the verb.</li>
+              <li><b>Score:</b> the verb only decides which cells count; the score is the share of those cells that are free.</li>
+              <li><b>Labels:</b> computed from BEHAVE's 3D human and object fits with physical rules — no hand labels.
+              The 3D fits are used only in training.</li>
+            </ul>
+
+            <h4>Evaluation</h4>
+            <p>I compare two frames from the same video clip whose labels differ. Object, room and camera are the same, so the
+            category gives no hint and chance is 50. The test room and people never appear in training (2,909 frames, 64 clips),
+            with clip-level 95% intervals.</p>
+
+            <h4>Findings</h4>
+            <ul>
+              <li>Whenever LOCATE's region covers the object, the gate is as accurate as with the ground-truth box. The remaining error is in <i>finding</i>, not <i>judging</i>.</li>
+              <li>The same gate works on unseen object categories, unseen contact requirements, and a second dataset (ARCTIC <i>carry</i>: 83.9 vs. 71.4).</li>
+            </ul>
+            <h4>Limitations</h4>
+            <p>The gate can't represent causes that depend on the verb (a closed laptop can be opened but not typed on), and accuracy drops when the object is fully occluded or LOCATE proposes the wrong region.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="project">
+        <div class="figure"><img src="assets/img/hackathon_scene.jpg" alt="3D reconstruction with candidate camera positions" loading="lazy"></div>
+        <div>
+          <div class="meta"><span class="date">Oct. 2026</span>2026 SKKU AI Hackathon</div>
+          <h3>Aesthetic Viewpoint Suggestion <span class="award">Bronze Prize</span></h3>
+          <p>Rebuilds a scene in 3D from a handful of photos, renders new camera positions, and guides the user
+          to the best-scoring shot.</p>
+          <p class="role">Team of 3 · formed the team, prepared the datasets, laid out the architecture</p>
+          <div class="buttons">
+            <a href="files/Aesthetic_Viewpoint_slides.pdf"><i class="fa-solid fa-display" aria-hidden="true"></i>Slides</a>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Details</summary>
+          <div class="more-body single">
+
+            <h4>Pipeline</h4>
+            <ol>
+              <li>The user takes a handful of photos around the subject (14 in our demo).</li>
+              <li>Depth Anything 3 rebuilds the scene in 3D, and Mask2Former finds where the person is.</li>
+              <li>HumanAesExpert scores the input photos.</li>
+              <li>New camera positions around the person are rendered with gsplat and scored again.</li>
+              <li>The app shows the best camera position and angle, and guides the user there.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="project">
+        <div class="figure"><img src="assets/img/survalign_method.jpg" alt="Bounded residual gate on top of frozen AlignMark" loading="lazy"></div>
+        <div>
+          <div class="meta"><span class="date">Jun. 2026 – Jul. 2026</span>Undergraduate Research Program · brAIn Research Project</div>
+          <h3>Residual Gating under Neural Codec Resynthesis<span class="sub">SurvAlign-P: Robust Audio Watermarking under OOD Codecs</span></h3>
+          <p>After a neural codec it has never seen, AlignMark recovers its full 16-bit message only 28.2% of the time.
+          A small gate that redistributes the existing watermark brings this to 45.5% — and our controls showed
+          the gain comes from the redistribution itself, not from the survival map we designed.</p>
+          <p class="result">Exact message recovery <b>28.2% → 45.5%</b>, no retraining, no extra watermark energy</p>
+          <p class="role">Team lead of 4 · Advisor: Prof. Doowon Jeong</p>
+          <div class="buttons">
+            <a href="files/SurvAlign-P_report.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Report</a>
+            <a href="files/SurvAlign-P_slides.pdf"><i class="fa-solid fa-display" aria-hidden="true"></i>Slides</a>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Details</summary>
+          <div class="more-body">
+
+            <h4>Problem and metric</h4>
+            <p>Watermarks are used to trace where generated audio came from. Most papers report bit accuracy, but one wrong bit in a
+            16-bit ID points to the wrong source, so we counted only samples where all 16 bits come back correct. Under that metric,
+            AlignMark drops from ~100% on clean audio to 28.2% after FACodec, a neural codec it never saw in training.</p>
+
+            <h4>Research questions</h4>
+            <ul>
+              <li><b>Is the watermark misplaced?</b> I built a "survival map" from 10 attacks (FACodec held out). The existing placement
+              was already partly aligned with it (Spearman 0.54, top-20% IoU 0.30), and moving the watermark at equal energy didn't help.</li>
+              <li><b>Can a small gate help?</b> Three 3×3 convolutions (4 → 16 → 16 → 1) predict a local scale between 0.8 and 1.2 for the
+              existing watermark. The last layer starts at zero, AlignMark stays frozen, and the waveform norm is capped. Exact match rose
+              to 45.5% (p ≤ .0001).</li>
+              <li><b>Is the gain from the map?</b> No. Energy, random, constant and shuffled guides reach the same level (table below), so the gain comes from learned redistribution, not from the survival map.</li>
+              <li><b>Which inputs matter under compound attacks?</b> In an exploratory ablation, the residual channel could be dropped
+              without losing accuracy.</li>
+            </ul>
+
+            <h4>Guide controls (FACodec, n = 277)</h4>
+            <table>
+              <thead><tr><th>Gate guided by</th><th>Exact match (%)</th></tr></thead>
+              <tbody>
+                <tr><td>No gate (frozen AlignMark)</td><td>28.2</td></tr>
+                <tr><td>Survival map (ours)</td><td>45.5</td></tr>
+                <tr><td>Energy</td><td>47.3</td></tr>
+                <tr><td>Random</td><td>45.1</td></tr>
+                <tr><td>Constant</td><td>45.5</td></tr>
+                <tr><td>Survival map, shuffled</td><td>46.6</td></tr>
+              </tbody>
+            </table>
+            <p class="cap">Survival vs. Energy over 3 seeds (n = 811): Wilcoxon p = .26. LibriSpeech, 2,184 files from 32 speakers, 15 epochs.</p>
+
+            <h4>Limitations</h4>
+            <p>Tested on one unseen codec (FACodec) and one English corpus. Perceptual quality (PESQ) was measured only in the pilot, and some guide controls are single runs.</p>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== experience ===== -->
+  <section class="section" id="experience">
+    <h2>Experience</h2>
+    <ul class="entries">
+      <li class="entry"><div class="when">Jul. 2026 – Present</div><div>
+        <h3>Session Chair, Advanced Computer Vision Session</h3>
+        <p><a href="https://skkubrain.com/">brAIn</a>, SKKU Applied AI academic society</p>
+        <p>Help run weekly paper discussions and lecture reviews</p></div></li>
+      <li class="entry"><div class="when">Nov. 2026 – Dec. 2026</div><div>
+        <h3>Industry Collaboration with wefun</h3>
+        <p>Through <a href="https://skkubrain.com/">brAIn</a> · Sole developer of ScatchNet · completed Dec. 2, 2026</p></div></li>
+      <li class="entry"><div class="when">Jun. 2026 – Sep. 2026</div><div>
+        <h3>LG Aimers 9th Cohort</h3>
+        <p>LG AI Research · Participant (Phase 1 &amp; 2)</p></div></li>
+      <li class="entry"><div class="when">Jun. 2026 – Jul. 2026</div><div>
+        <h3>Undergraduate Researcher, URP</h3>
+        <p>Advisor: Prof. Doowon Jeong, SKKU</p>
+        <p>Audio watermarking robustness under neural codecs</p></div></li>
+      <li class="entry"><div class="when">Mar. 2026 – Jun. 2026</div><div>
+        <h3>Member, ML/DL Session</h3>
+        <p><a href="https://skkubrain.com/">brAIn</a> 4th cohort (A-2) · Outstanding Member</p>
+        <p>Implemented ML algorithms from scratch; gave talks on SVMs and LSTMs</p></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== awards ===== -->
+  <section class="section" id="awards">
+    <h2>Awards</h2>
+    <ul class="entries">
+      <li class="entry"><div class="when">Oct. 2026</div><div><h3>Bronze Prize, 2026 SKKU AI Hackathon</h3><p>Aesthetic Viewpoint Suggestion</p></div></li>
+      <li class="entry"><div class="when">Jul. 2026</div><div><h3>Outstanding Member, brAIn 4th Cohort</h3><p>A-2 (ML/DL) session · <a href="https://skkubrain.com/">skkubrain.com</a></p></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== education ===== -->
+  <section class="section" id="education">
+    <h2>Education</h2>
+    <ul class="entries">
+      <li class="entry"><div class="when">Mar. 2023 – Feb. 2029<br>(expected)</div><div>
+        <h3>Sungkyunkwan University</h3>
+        <p>B.S. in Applied Artificial Intelligence · GPA 4.22 / 4.5</p>
+        <p>Seoul, Korea · Leave of absence for military service, Apr. 2024 – Oct. 2025</p></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== skills ===== -->
+  <section class="section" id="skills">
+    <h2>Skills &amp; Certifications</h2>
+    <ul class="entries">
+      <li class="entry"><div class="when">Programming</div><div>
+        <h3>Python <span class="light">(PyTorch, scikit-learn, NumPy, pandas)</span>, R, SQL, C</h3></div></li>
+      <li class="entry"><div class="when">Certifications</div><div>
+        <h3>KT AICE Associate</h3><p>AI Certificate for Everyone · KT &amp; Korea Economic Daily · Feb. 2026 ·
+        <a href="files/KT_AICE_Associate_certificate.pdf">Certificate</a></p>
+        <h3 style="margin-top:.7rem">SKKU Share via AI <span class="light">(성균공부방)</span></h3><p>Peer study on Introduction to AI · Aug. 2026 ·
+        <a href="files/SKKU_Share_via_AI_certificate.pdf">Certificate</a></p>
+        <h3 style="margin-top:.7rem">R Basic &amp; R Intermediate</h3><p>SKKU Research Institute of Applied Statistics · 21 h + 14 h · Feb. 2026 ·
+        <a href="files/R_Basic_certificate.pdf">Certificate</a> · <a href="files/R_Intermediate_certificate.pdf">Certificate</a></p></div></li>
+      <li class="entry"><div class="when">Languages</div><div>
+        <h3>Korean <span class="light">(native)</span> · English <span class="light">(TOEIC 915)</span></h3></div></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Yeonjae Jung</span>
+  <span>Last updated Dec. 2026</span>
+</footer>
+
+</body>
+</html>
