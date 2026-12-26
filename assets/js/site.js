@@ -60,3 +60,26 @@
   });
   addEventListener("afterprint",function(){ opened.forEach(function(d){d.open=false}); opened=[]; });
 })();
+
+/* easter egg: click the header avatar and it waves */
+(function(){
+  var av=document.querySelector(".brand__avatar"); if(!av) return;
+  var brand=av.parentNode, timer;
+  av.addEventListener("click",function(e){
+    e.preventDefault(); e.stopPropagation();
+    av.classList.remove("wave"); void av.offsetWidth; av.classList.add("wave");
+    var old=brand.querySelector(".hi"); if(old) old.remove();
+    var hi=document.createElement("span"); hi.className="hi"; hi.textContent="Hi! 👋";
+    hi.setAttribute("aria-hidden","true"); brand.appendChild(hi);
+    clearTimeout(timer); timer=setTimeout(function(){ hi.remove(); av.classList.remove("wave"); },1800);
+  });
+})();
+
+/* a note for anyone who opens the developer console */
+(function(){
+  if(!window.console || !console.log) return;
+  var m=document.querySelector("[data-mail]"), mail=m ? m.getAttribute("data-mail").replace("|","@") : "";
+  console.log("%cHi, I'm Yeonjae 👋","font:700 18px Inter,system-ui,sans-serif;color:#27466e");
+  console.log("%cThanks for peeking under the hood. This site is hand-written HTML, CSS and a little JS.\nIf you'd like to talk about video understanding or affordances, I'd love to hear from you"+(mail?": "+mail:"."),
+              "font:13px Inter,system-ui,sans-serif;line-height:1.6");
+})();

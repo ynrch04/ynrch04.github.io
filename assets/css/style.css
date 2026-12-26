@@ -235,3 +235,19 @@ footer{width:var(--width); margin:0 auto; padding:2rem 0 3rem; border-top:1px so
   .links a.cv{background:none; color:var(--ink) !important; border:1px solid var(--rule); padding:0 .6rem}
   a{color:inherit}
 }
+
+/* ---------- avatar easter egg ---------- */
+.brand{position:relative}
+.brand__avatar{cursor:pointer; transform-origin:50% 85%}
+.brand__avatar.wave{animation:wave .9s ease-in-out}
+@keyframes wave{
+  0%{transform:rotate(0)} 15%{transform:rotate(-16deg)} 30%{transform:rotate(12deg)}
+  45%{transform:rotate(-10deg)} 60%{transform:rotate(8deg)} 75%{transform:rotate(-4deg)} 100%{transform:rotate(0)}
+}
+.hi{position:absolute; left:-4px; top:calc(100% + 10px); padding:.22rem .55rem; border-radius:6px;
+    background:var(--ink); color:var(--paper); font-size:.76rem; font-weight:600; white-space:nowrap;
+    pointer-events:none; animation:hi 1.8s ease both}
+.hi::before{content:""; position:absolute; left:14px; top:-4px; width:8px; height:8px; background:inherit; transform:rotate(45deg)}
+@keyframes hi{0%{opacity:0; transform:translateY(-4px)} 12%,80%{opacity:1; transform:none} 100%{opacity:0; transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){ .brand__avatar.wave{animation:none} .hi{animation:none} }
+@media print{ .hi{display:none} }
